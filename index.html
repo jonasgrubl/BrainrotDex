@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BrainrotDex — A Enciclopédia dos Brainrots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== RUÍDO / SCANLINES DE FUNDO (decorativo) ===================== -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="topbar">
+    <a href="#" class="brand" id="btnHome">
+      <span class="brand-glitch" data-text="BrainrotDex">BrainrotDex</span>
+    </a>
+
+    <nav class="topnav">
+      <button class="nav-link" id="navHome">🏠 Início</button>
+      <button class="nav-link" id="navFavoritos">⭐ Favoritos</button>
+      <button class="nav-link" id="navRanking">🏆 Ranking</button>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar modo escuro / claro">
+      <span id="themeIcon">🌙</span>
+    </button>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- ===================== PÁGINA INICIAL (HERO) ===================== -->
+    <section id="viewHome" class="view">
+
+      <section class="hero">
+        <div class="hero-badge">📡 SCANNER DE BRAINROTS ATIVADO</div>
+        <h1 class="hero-title">
+          Brain<span class="hero-accent">rot</span>Dex
+        </h1>
+        <p class="hero-sub">
+          A enciclopédia definitiva das criaturas mais absurdas da internet.
+          Digite um nome, escaneie a ficha, meça a insanidade.
+        </p>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="search-wrap">
+          <div class="search-box">
+            <span class="search-ico">🔎</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Pesquisar um brainrot... ex: Tralalero Tralala"
+              autocomplete="off"
+              aria-label="Pesquisar brainrot"
+            />
+            <button id="searchBtn" class="btn-primary">Escanear</button>
+          </div>
+          <!-- SUGESTÕES DE AUTOCOMPLETE -->
+          <ul id="suggestions" class="suggestions hidden"></ul>
+        </div>
+
+        <button id="randomBtn" class="btn-random">🎲 Brainrot Aleatório</button>
+      </section>
+
+      <!-- ===================== POPULARES ===================== -->
+      <section class="section">
+        <div class="section-head">
+          <h2>🔥 Brainrots Populares</h2>
+          <p class="section-sub">Os mais escaneados da comunidade</p>
+        </div>
+        <div id="popularGrid" class="card-grid"></div>
+      </section>
+
+      <!-- ===================== RANKING ===================== -->
+      <section class="section" id="viewRanking">
+        <div class="section-head">
+          <h2>🏆 Ranking Geral</h2>
+          <p class="section-sub">Quem domina cada categoria da insanidade</p>
+        </div>
+        <div class="ranking-grid" id="rankingGrid"></div>
+      </section>
+
+      <!-- ===================== FAVORITOS ===================== -->
+      <section class="section" id="viewFavoritos">
+        <div class="section-head">
+          <h2>⭐ Meus Favoritos</h2>
+          <p class="section-sub">Sua coleção pessoal de brainrots</p>
+        </div>
+        <div id="favGrid" class="card-grid"></div>
+        <p id="favEmpty" class="empty-msg hidden">Você ainda não favoritou nenhum brainrot. Clique na ⭐ de uma ficha para guardá-la aqui!</p>
+      </section>
+
+      <!-- ===================== TODOS OS BRAINROTS ===================== -->
+      <section class="section">
+        <div class="section-head">
+          <h2>📚 Todos os Brainrots</h2>
+          <p class="section-sub">A dex completa, do comum ao mítico</p>
+        </div>
+        <div id="allGrid" class="card-grid"></div>
+      </section>
+
+    </section>
+
+    <!-- ===================== FICHA / PÁGINA DE DETALHES ===================== -->
+    <section id="viewFicha" class="view hidden">
+      <button id="backBtn" class="btn-back">← Voltar</button>
+      <div id="fichaContent"></div>
+    </section>
+
+    <!-- ===================== MENSAGEM "NÃO ENCONTRADO" ===================== -->
+    <section id="viewNotFound" class="view hidden">
+      <div class="not-found">
+        <div class="not-found-emoji">💀</div>
+        <h2>Brainrot não encontrado!</h2>
+        <p>Nenhuma criatura corresponde a "<span id="notFoundTerm"></span>" no nosso banco de dados.</p>
+        <button class="btn-primary" id="notFoundBack">← Voltar para o início</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>BrainrotDex © 2026 — feito com 🧠 e muita insanidade. Nenhum neurônio sobreviveu à produção deste site.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
